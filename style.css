@@ -1,0 +1,223 @@
+/* style.css
+   โทนพาสเทลสีน้ำเงิน + คอมเมนต์เป็นภาษาไทย
+   สไตล์เรียบง่าย สำหรับนักเรียน ปวช.
+*/
+
+/* --- ธีมสี --- */
+:root{
+  --bp-primary: #6ea8fe;    /* พาสเทลน้ำเงินอ่อน */
+  --bp-primary-600: #4f83f5;
+  --bp-bg: #f5f9ff;
+  --bp-ink: #0b243b;
+}
+
+/* ตัวหนังสือ */
+html,body{
+  height:100%;
+  font-family: "Kanit", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Thai", sans-serif;
+  color:var(--bp-ink);
+  background: linear-gradient(180deg,var(--bp-bg),#ffffff 30%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  margin:0;
+}
+
+/* --- Navbar / banner --- */
+#banner{
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(79,131,245,0.08);
+}
+
+/* จุดโลโก้ */
+.logo-dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  display:inline-block;
+  background:linear-gradient(135deg,var(--bp-primary),var(--bp-primary-600));
+  box-shadow: 0 0 0 3px rgba(110,168,254,0.18);
+}
+
+/* ชื่อแบรนด์ */
+.brand-text{
+  font-weight:600;
+}
+
+/* ทำให้ navbar link มีเอฟเฟกต์ reactive */
+.nav-link, .dropdown-item, .inline-reactive, .btn{
+  transition: transform .12s ease, color .15s ease;
+}
+.nav-link:hover, .dropdown-item:hover, .inline-reactive:hover, .btn:hover{
+  transform: translateY(-2px);
+  color: var(--bp-primary-600) !important;
+}
+
+/* เส้นใต้แบบไดนามิกสำหรับลิงก์ */
+.nav-link::after, .inline-reactive::after {
+  content: "";
+  position: absolute;
+  height:2px;
+  left:0;
+  right:auto;
+  bottom: -6px;
+  width:0;
+  background: linear-gradient(90deg,var(--bp-primary-600),var(--bp-primary));
+  transition: width .18s ease;
+}
+.nav-link:hover::after, .inline-reactive:hover::after {
+  width:100%;
+}
+
+/* hero card */
+.hero{
+  background: linear-gradient(135deg,#f7fbff, #ffffff);
+  border: 1px solid rgba(79,131,245,0.06);
+  box-shadow: 0 8px 30px rgba(79,131,245,0.04);
+}
+
+/* การ์ดมีเอฟเฟกต์เล็ก ๆ */
+.card{
+  border: 1px solid rgba(79,131,245,0.06);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(79,131,245,0.08);
+}
+
+/* back to top */
+#backToTop{
+  position: fixed;
+  right:18px;
+  bottom:18px;
+  display:none;
+  z-index:1080;
+  border-radius:999px;
+  box-shadow: 0 8px 24px rgba(79,131,245,0.18);
+}
+
+/* ปรับ dropdown ให้แสดงเมื่อ hover บน desktop (ช่วยสลับเร็ว) */
+@media (min-width: 992px){
+  .dropdown:hover .dropdown-menu{
+    display:block;
+    margin-top:0;
+  }
+}
+
+/* ข้อความไล่สี */
+.text-gradient{
+  background: linear-gradient(90deg,var(--bp-primary-600),var(--bp-primary));
+  -webkit-background-clip:text;
+  color: transparent;
+  background-clip:text;
+}
+
+/* ตัวอย่างการจัดกลางเนื้อหา */
+#content{
+  padding-top: 88px; /* เว้นที่ให้ navbar fixed */
+  padding-bottom: 40px;
+}
+
+/* responsive เพิ่มเติม (เล็กน้อย) */
+@media (max-width:575px){
+  .brand-text { font-size: 0.95rem; }
+  #content { padding-top: 100px; }
+}
+
+/* gallery */
+
+.gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      cursor: zoom-in;
+    }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,.6));
+      color: #fff; padding: 6px 10px; font-size: 0.9rem;
+    }
+    .lightbox {
+      position: fixed; inset: 0;
+      display: none; place-items: center;
+      background: rgba(0,0,0,.8); z-index: 1000;
+    }
+    .lightbox.open { display: grid; }
+    .frame { position: relative; max-width: 90%; max-height: 85%; }
+    .frame img { width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 10px; }
+    .close {
+      position: absolute; top: -10px; right: -10px;
+      background: #222; color: #fff; border: none;
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+    }
+    .controls {
+      position: absolute; top: 50%; left: 0; right: 0;
+      display: flex; justify-content: space-between; align-items: center;
+      transform: translateY(-50%);
+    }
+    .btn {
+      background: rgba(255,255,255,.2); color: #fff; border: none;
+      width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+    }
+    .index {
+      position: absolute; bottom: 10px; left: 10px;
+      background: rgba(0,0,0,.5); color: #fff; padding: 4px 8px; border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    /* ====== SPLASH ====== */
+.splash {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #0f172a, #111827);
+  color: #fff;
+  z-index: 9999;
+}
+.splash[hidden] { display: none !important; }
+
+.splash__card {
+  text-align: center;
+}
+
+.splash__title {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 6vw, 48px);
+  font-weight: 700;
+}
+
+.splash__timer {
+  font-size: clamp(40px, 10vw, 80px);
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.splash__subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.splash__skip {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111827;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  transition: background .2s;
+}
+.splash__skip:hover { background: #e5e7eb; }
